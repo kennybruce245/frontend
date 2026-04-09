@@ -1,0 +1,19 @@
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background-color: #0a0a0a; /* Vantablack */
+  color: #00f0ff;           /* Electric Blue */
+}
+
+.nav a {
+  margin-left: 1rem;
+  color: #00f0ff;
+  text-decoration: none;
+  transition: 0.2s;
+}
+
+.nav a:hover {
+  text-shadow: 0 0 8px #00f0ff;
+}
