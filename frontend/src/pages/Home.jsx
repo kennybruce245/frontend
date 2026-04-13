@@ -46,6 +46,11 @@ export default function Home() {
         Get Started
       </button>
 
+      <div className="home-dashboard-buttons">
+        <button className="dashboard-button" onClick={() => navigate("/artist-dashboard")}>Artist Dashboard</button>
+        <button className="dashboard-button" onClick={() => navigate("/collector-dashboard")}>Collector Dashboard</button>
+      </div>
+
       <style>
         {`
           @keyframes moveGlow {
