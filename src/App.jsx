@@ -17,7 +17,7 @@ import "./styles/global.css";
 
 function AppLayout() {
   const location = useLocation();
-  const hideFooter = location.pathname === "/register" || location.pathname === "/about" || location.pathname === "/community";
+  const hideFooter = location.pathname === "/register" || location.pathname === "/login" || location.pathname === "/about" || location.pathname === "/community" || location.pathname === "/artist-dashboard" || location.pathname === "/collector-dashboard";
 
   return (
     <>

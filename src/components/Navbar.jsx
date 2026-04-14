@@ -12,6 +12,12 @@ export default function Navbar() {
         <NavLink to="/gallery" className={({ isActive }) => isActive ? "nav-link active" : "nav-link"}>Gallery</NavLink>
         <NavLink to="/about" className={({ isActive }) => isActive ? "nav-link active" : "nav-link"}>About</NavLink>
         <NavLink to="/community" className={({ isActive }) => isActive ? "nav-link active" : "nav-link"}>Community</NavLink>
+        {isLoggedIn && (
+          <>
+            <NavLink to="/artist-dashboard" className={({ isActive }) => isActive ? "nav-link active" : "nav-link"}>Artist Dashboard</NavLink>
+            <NavLink to="/collector-dashboard" className={({ isActive }) => isActive ? "nav-link active" : "nav-link"}>Collector Dashboard</NavLink>
+          </>
+        )}
         {!isLoggedIn && (
           <>
             <NavLink to="/register" className={({ isActive }) => isActive ? "nav-link active" : "nav-link"}>Register</NavLink>

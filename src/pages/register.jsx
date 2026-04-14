@@ -57,8 +57,8 @@ export default function Register() {
       <div className="register-container">
         <div className="register-left">
           <div className="register-branding">
-            <h1>Romanchat</h1>
-            <p>Create your account. It's free and only takes a minute.</p>
+            <h1>IWACU Arts</h1>
+            <p>Where artists and collectors unite. Discover, create, and collect amazing artworks.</p>
             <button type="button" className="register-cta" onClick={() => navigate("/login")}>Sign In</button>
           </div>
         </div>
