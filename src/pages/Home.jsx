@@ -1,15 +1,9 @@
-import { useNavigate } from "react-router-dom";
 import artworks from "../data/artworks";
 
 export default function Home() {
-  const navigate = useNavigate();
 
   // Get featured artworks
   const featuredArtworks = artworks.filter(art => art.featured);
-
-  const handleArtworkClick = (artId) => {
-    navigate(`/artwork/${artId}`);
-  };
 
   return (
     <div className="home-wrapper">
@@ -20,20 +14,6 @@ export default function Home() {
           <p className="hero-subtitle-home">
             Where artists express creativity and collectors discover masterpieces. A Hub of creators and collectors for breathtaking work.
           </p>
-          <div className="home-hero-buttons">
-            <button
-              onClick={() => navigate("/register")}
-              className="hero-btn-home primary"
-            >
-              Get Started
-            </button>
-            <button
-              onClick={() => navigate("/gallery")}
-              className="hero-btn-home secondary"
-            >
-              Browse Art
-            </button>
-          </div>
         </div>
       </div>
 
@@ -67,19 +47,6 @@ export default function Home() {
         })}
       </div>
 
-      {/* CTA Section */}
-      <div className="home-cta-section">
-        <h2>Join the Creative Revolution</h2>
-        <p>Upload your artwork or start collecting today</p>
-        <div className="home-cta-buttons">
-          <button className="cta-btn upload-cta" onClick={() => navigate("/upload")}>
-            Upload Art
-          </button>
-          <button className="cta-btn gallery-cta" onClick={() => navigate("/gallery")}>
-            Browse Gallery
-          </button>
-        </div>
-      </div>
     </div>
   );
 }

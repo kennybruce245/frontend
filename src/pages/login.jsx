@@ -1,13 +1,15 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import API from "../api/api";
 
 export default function Login() {
   const [form, setForm] = useState({
-    username: "",
+    email: "",
     password: "",
     rememberMe: false,
   });
   const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
 
   const handleChange = (e) => {
@@ -20,16 +22,40 @@ export default function Login() {
     setForm((prev) => ({ ...prev, [name]: checked }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!form.username || !form.password) {
+    setError("");
+
+    if (!form.email || !form.password) {
       setError("Please fill in all fields.");
       return;
     }
 
-    localStorage.setItem("loggedIn", "true");
-    localStorage.setItem("username", form.username);
-    navigate("/gallery");
+    setLoading(true);
+
+    try {
+      const response = await API.post("/users/login", {
+        email: form.email,
+        password: form.password,
+      });
+
+      if (response.data.user) {
+        const user = response.data.user;
+        localStorage.setItem("loggedIn", "true");
+        localStorage.setItem("username", user.name);
+        localStorage.setItem("email", user.email);
+        localStorage.setItem("userId", user.id);
+        localStorage.setItem("userRole", user.role || 'collector');
+        localStorage.setItem("rememberMe", form.rememberMe.toString());
+
+        navigate("/dashboard");
+      }
+    } catch (err) {
+      console.error("Login error:", err);
+      setError(err.response?.data?.message || "Login failed. Invalid email or password.");
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -50,10 +76,12 @@ export default function Login() {
               <div className="input-group">
                 <input
                   className="form-input"
-                  name="username"
-                  value={form.username}
+                  type="email"
+                  name="email"
+                  value={form.email}
                   onChange={handleChange}
-                  placeholder="Username or Email"
+                  placeholder="Email"
+                  disabled={loading}
                 />
               </div>
               <div className="input-group">
@@ -64,6 +92,7 @@ export default function Login() {
                   value={form.password}
                   onChange={handleChange}
                   placeholder="Password"
+                  disabled={loading}
                 />
               </div>
             </div>
@@ -74,13 +103,16 @@ export default function Login() {
                 name="rememberMe"
                 checked={form.rememberMe}
                 onChange={handleCheckbox}
+                disabled={loading}
               />
               Remember me
             </label>
 
             {error && <p className="error-text">{error}</p>}
 
-            <button type="submit" className="submit-btn">SIGN IN</button>
+            <button type="submit" className="submit-btn" disabled={loading}>
+              {loading ? "SIGNING IN..." : "SIGN IN"}
+            </button>
           </form>
 
           <div className="bottom-text">

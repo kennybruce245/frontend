@@ -9,15 +9,14 @@ import Upload from "./pages/Upload";
 import Settings from "./pages/Settings";
 import About from "./pages/About";
 import Community from "./pages/Community";
-import ArtistDashboard from "./pages/ArtistDashboard";
-import CollectorDashboard from "./pages/CollectorDashboard";
+import Dashboard from "./pages/Dashboard";
 import Navbar from "./components/Navbar";
 import Footer from "./components/footer";
 import "./styles/global.css";
 
 function AppLayout() {
   const location = useLocation();
-  const hideFooter = location.pathname === "/register" || location.pathname === "/login" || location.pathname === "/about" || location.pathname === "/community" || location.pathname === "/artist-dashboard" || location.pathname === "/collector-dashboard";
+  const hideFooter = location.pathname === "/about";
 
   return (
     <>
@@ -35,8 +34,7 @@ function AppLayout() {
           <Route path="/payment" element={<Payment />} />
           <Route path="/upload" element={<Upload />} />
           <Route path="/settings" element={<Settings />} />
-          <Route path="/artist-dashboard" element={<ArtistDashboard />} />
-          <Route path="/collector-dashboard" element={<CollectorDashboard />} />
+          <Route path="/dashboard" element={<Dashboard />} />
         </Routes>
       </div>
 
